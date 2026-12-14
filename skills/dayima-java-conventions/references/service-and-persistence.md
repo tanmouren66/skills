@@ -48,3 +48,9 @@ Use the operation and domain object to make a method understandable at its call 
 - Put major SQL clauses on separate lines: `SELECT`, `FROM`, `WHERE`, `ORDER BY`, `LIMIT`, and `FOR UPDATE`. Put long column lists, `INSERT` columns/values, and `SET` assignments on separate lines so correspondence is easy to inspect.
 - Indent continuation predicates consistently; use spaces around operators and after commas. Keep function calls such as `VALUES(uid)` readable and preserve XML escaping for comparisons.
 - A formatting pass must preserve SQL semantics, parameters, result mappings, predicates, and lock order. For identifier renames, check the corresponding bindings; use focused mapper tests when names or bindings change rather than adding tests for whitespace.
+
+## Standalone SQL scripts
+
+- Verify actual values such as application IDs, menu IDs, record IDs, and configuration keys independently for each target environment. Use read-only queries or verified configuration for that environment.
+- Put the target environment in each script's filename and header comment. Use that environment's verified values in the script and preview the rows matched by data updates or deletes with a read-only query when possible.
+- If a value is unverified, identify the value and its environment and mark that script as a template pending verification.

@@ -1,6 +1,6 @@
 ---
 name: dayima-java-conventions
-description: Apply Dayima-wide Java engineering conventions when creating, modifying, refactoring, reviewing, or designing Java code, tests, Maven or Gradle configuration, Spring MVC controllers, Dubbo services, XBatis or MyBatis persistence, handlers, clients, entities, DTOs, or VOs. Use for Java tasks across all projects; inspect the target project's AGENTS.md and build files before applying stack-specific rules.
+description: Apply Dayima engineering conventions when creating, modifying, refactoring, reviewing, or designing Java code, tests, Maven or Gradle configuration, Spring MVC controllers, Dubbo services, XBatis or MyBatis persistence, handlers, clients, entities, DTOs, VOs, or standalone SQL scripts. Use for Java and SQL tasks across Dayima projects.
 ---
 
 # Dayima Java Conventions
@@ -8,11 +8,11 @@ description: Apply Dayima-wide Java engineering conventions when creating, modif
 ## Workflow
 
 1. Read every applicable `AGENTS.md` in the target project.
-2. Inspect `pom.xml` or Gradle files to identify Java and framework versions.
+2. For Java or framework changes, inspect `pom.xml` or Gradle files to identify Java and framework versions.
 3. Read the target files and nearby representative code. For an authorized cleanup, review the whole requested scope for the same naming and readability issues instead of fixing only the user's examples.
 4. Load only the references required by the task.
 5. Implement without upgrading the target stack unless explicitly requested.
-6. Run the smallest relevant compile or test command and report the result.
+6. Validate the change with the smallest relevant check and report the result.
 
 ## Implementation complexity and scope
 
@@ -28,7 +28,7 @@ description: Apply Dayima-wide Java engineering conventions when creating, modif
 
 - Read `references/java-core.md` for every Java source or review task, including method names, Javadoc, package layout, readable call chains, and MapStruct conversion.
 - Read `references/spring-web.md` for controllers, HTTP APIs, endpoint naming, response wrappers, or exception mapping.
-- Read `references/service-and-persistence.md` for services, transactions, DAOs, entities, SQL, XBatis, or MyBatis, including Mapper method names and XML formatting.
+- Read `references/service-and-persistence.md` for services, transactions, DAOs, entities, standalone SQL scripts, XBatis, or MyBatis, including Mapper method names and XML formatting.
 - Read `references/testing.md` when creating or changing behavior or tests.
 - Read `references/examples.md` only when an implementation pattern is unclear.
 - Copy and tailor `assets/AGENTS.md.template` only when asked to create or slim a project `AGENTS.md`.
@@ -36,6 +36,7 @@ description: Apply Dayima-wide Java engineering conventions when creating, modif
 ## Hard rules
 
 - Respect the Java and framework versions declared by the target project.
+- Generate separate production and test SQL scripts when their predicates or writes depend on concrete values from the target environment. Follow the verification guidance in `references/service-and-persistence.md`.
 - Give methods clear operation and business meaning; use names such as `getFlow`, `updateOrderState`, and `normalizePageSize`. Synchronize authorized renames through callers, RPC contracts, Mapper XML, tests, and documentation.
 - Add meaningful, expanded multi-line Javadoc to business methods, including private or protected helpers, interfaces, entities, and business fields. Put `/**`, the body, and `*/` on separate lines; use `@see` to link status fields to their constant group.
 - Use ordinary comments only to explain non-obvious reasons, constraints, or counterintuitive behavior. Do not narrate obvious queries, delegation, or branches, or label them as `第一步` or `第二步`.
