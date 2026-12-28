@@ -7,6 +7,8 @@
 | Skill | 用途 |
 | --- | --- |
 | [Dayima Java Conventions](skills/dayima-java-conventions/SKILL.md) | 大姨妈 Java 工程规范，覆盖方法命名、代码与注释格式、接口、持久化、MapStruct 转换和验证。 |
+| [Dayima Python Conventions](skills/dayima-python-conventions/SKILL.md) | 大姨妈 Python 工程规范，覆盖中文注释、GET 与 POST 接口、Pydantic 实体、按实体编写 SQL 的 Crud、Redis 缓存及后台任务。 |
+| [dayima-optimizeConfig](skills/dayima-optimizeconfig/SKILL.md) | 整理 Dayima 项目的环境配置、父 POM 属性、Spring 装配、启动脚本和发布包。 |
 
 ## 目录结构
 
@@ -16,12 +18,22 @@
 skills/
 ├── README.md
 └── skills/
-    └── dayima-java-conventions/
+    ├── dayima-java-conventions/
+    │   ├── SKILL.md
+    │   ├── agents/
+    │   │   └── openai.yaml
+    │   ├── assets/
+    │   │   └── AGENTS.md.template
+    │   └── references/
+    ├── dayima-python-conventions/
+    │   ├── SKILL.md
+    │   ├── agents/
+    │   │   └── openai.yaml
+    │   └── references/
+    └── dayima-optimizeconfig/
         ├── SKILL.md
         ├── agents/
         │   └── openai.yaml
-        ├── assets/
-        │   └── AGENTS.md.template
         └── references/
 ```
 

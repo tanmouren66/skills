@@ -1,0 +1,4 @@
+interface:
+  display_name: "dayima-optimizeConfig"
+  short_description: "整理 Dayima 服务的环境配置、Spring 装配和发布验证"
+  default_prompt: "使用 $dayima-optimizeconfig 整理当前 Dayima 项目的配置，并核对环境配置和发布包。"

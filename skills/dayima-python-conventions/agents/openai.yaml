@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dayima Python Conventions"
+  short_description: "Apply Dayima Python API, Pydantic, Crud and Redis conventions"
+  default_prompt: "Use $dayima-python-conventions to implement or review this Python change using the shared Dayima conventions."
